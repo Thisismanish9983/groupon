@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DealPulse — Local Deals, Experiences, Dining &amp; Getaways</title>
+  <meta name="description" content="Save up to 70% on things to do, restaurants, spas, getaways, and local services with DealPulse.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='2' width='36' height='36' rx='11' fill='%23008A22'/%3E%3Cpath d='M11 20.5h4.5l2.8-7.5 4.4 14 2.8-6.5H29' fill='none' stroke='%23FFFFFF' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='30' cy='11' r='2.6' fill='%23A3F7B5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <!-- Polite live region for cart, wishlist, copy, and filter announcements -->
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Top Promo Ribbon -->
+  <div class="promo-ribbon">
+    <div class="container promo-ribbon-inner">
+      <p class="promo-ribbon-text">
+        <span class="promo-pill">LIMITED OFFER</span>
+        Extra <strong>20% OFF</strong> local deals &amp; experiences with code
+        <button type="button" class="promo-code-chip" id="copy-top-code" aria-label="Copy promo code PULSE20">
+          <code>PULSE20</code>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </button>
+      </p>
+      <div class="promo-ribbon-links">
+        <button type="button" class="utility-link" id="open-vouchers-top">My Vouchers</button>
+        <button type="button" class="utility-link" command="show-modal" commandfor="merchant-dialog" id="sell-on-btn">Sell on DealPulse</button>
+        <a href="#faq-section" class="utility-link">Help</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Site Header -->
+  <header class="site-header">
+    <div class="container header-main">
+      <div class="header-brand-group">
+        <a href="#top" class="brand-logo" id="brand-reset-link" aria-label="DealPulse Home">
+          <svg class="brand-mark" role="img" aria-label="DealPulse logo mark" viewBox="0 0 40 40" width="36" height="36">
+            <rect x="2" y="2" width="36" height="36" rx="11" fill="#008A22"/>
+            <path d="M11 20.5h4.5l2.8-7.5 4.4 14 2.8-6.5H29" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="30" cy="11" r="2.5" fill="#A3F7B5"/>
+          </svg>
+          <span class="brand-wordmark">deal<span class="brand-wordmark-accent">pulse</span></span>
+        </a>
+
+        <!-- Categories Mega-Popover Trigger -->
+        <button type="button" class="categories-trigger" id="categories-trigger-btn" popovertarget="categories-popover">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span>Categories</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </button>
+
+        <div id="categories-popover" popover="auto" class="popover-panel categories-popover anchored-overlay">
+          <div class="popover-header">
+            <h2>Browse Categories</h2>
+            <button type="button" class="icon-close-btn" popovertarget="categories-popover" popovertargetaction="hide" aria-label="Close categories">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="categories-popover-grid" id="categories-popover-grid"></div>
+        </div>
+      </div>
+
+      <!-- Dual Search + Location Bar -->
+      <search class="header-search-wrap">
+        <form class="search-bar" id="search-form" autocomplete="off">
+          <div class="search-input-group">
+            <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <label for="search-query" class="visually-hidden">Search deals, restaurants, spas, or activities</label>
+            <input type="search" id="search-query" name="q" placeholder="Search massages, dining, escape rooms, hotels...">
+            <button type="button" class="clear-search-btn" id="clear-search-btn" hidden aria-label="Clear search">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <span class="search-divider" aria-hidden="true"></span>
+
+          <button type="button" class="location-trigger" id="location-trigger-btn" popovertarget="location-popover" aria-label="Change city location">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span id="current-city-label">Chicago, IL</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+
+          <button type="submit" class="search-submit-btn" aria-label="Search deals">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <span class="search-submit-text">Search</span>
+          </button>
+        </form>
+
+        <div class="search-suggestions" id="search-suggestions" hidden></div>
+
+        <div id="location-popover" popover="auto" class="popover-panel location-popover anchored-overlay">
+          <div class="popover-header">
+            <h2>Select Your City</h2>
+            <button type="button" class="icon-close-btn" popovertarget="location-popover" popovertargetaction="hide" aria-label="Close city picker">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="location-custom-form">
+            <label for="custom-city-input" class="visually-hidden">Enter city or ZIP code</label>
+            <input type="text" id="custom-city-input" placeholder="Enter city or ZIP code">
+            <button type="button" class="btn-secondary-sm" id="apply-custom-city">Set</button>
+          </div>
+          <div class="city-list" id="city-list"></div>
+        </div>
+      </search>
+
+      <!-- Header Utility Actions -->
+      <div class="header-actions">
+        <button type="button" class="header-action-btn" id="wishlist-nav-btn" aria-label="Saved deals">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+          </svg>
+          <span class="action-label">Saved</span>
+          <span class="action-badge" id="wishlist-badge" hidden>0</span>
+        </button>
+
+        <button type="button" class="header-action-btn" id="notifications-btn" popovertarget="notifications-popover" aria-label="Notifications and promo alerts">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+          </svg>
+          <span class="action-dot" aria-hidden="true"></span>
+        </button>
+
+        <div id="notifications-popover" popover="auto" class="popover-panel notifications-popover anchored-overlay">
+          <div class="popover-header">
+            <h2>Deal Alerts</h2>
+            <button type="button" class="icon-close-btn" popovertarget="notifications-popover" popovertargetaction="hide" aria-label="Close notifications">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <ul class="alerts-list">
+            <li>
+              <strong>Flash Sale Active</strong>
+              <p>Up to 70% off Spa &amp; Massage packages today only.</p>
+            </li>
+            <li>
+              <strong>Extra 20% Off Local</strong>
+              <p>Use code <code>PULSE20</code> at checkout on eligible vouchers.</p>
+            </li>
+            <li>
+              <strong>$10 Bonus Credit</strong>
+              <p>Use code <code>SAVE10</code> on orders of $50 or more.</p>
+            </li>
+          </ul>
+        </div>
+
+        <button type="button" class="header-action-btn cart-nav-btn" id="cart-open-btn" aria-label="Shopping cart">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="8" cy="21" r="1"></circle>
+            <circle cx="19" cy="21" r="1"></circle>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+          </svg>
+          <span class="action-label">Cart</span>
+          <span class="action-badge action-badge-green" id="cart-badge">0</span>
+        </button>
+
+        <button type="button" class="signin-btn" id="signin-open-btn">Sign In</button>
+      </div>
+    </div>
+
+    <!-- Category Icon Navigation Strip -->
+    <nav class="category-bar" aria-label="Deal categories">
+      <div class="container">
+        <ul class="category-strip" id="category-strip"></ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- Storefront Browse View -->
+    <div id="storefront-view">
+      <!-- 100% Full-Width Hero Showcase -->
+      <section class="hero-section" id="hero-section" aria-label="Featured promotions">
+        <div class="hero-carousel" id="hero-carousel">
+          <div class="hero-slide is-active" data-slide="0">
+            <div class="hero-content">
+              <span class="hero-eyebrow">LOCAL EXPERIENCES &amp; SAVINGS</span>
+              <h1>Unbeatable deals near <span class="hero-city-name" id="hero-city-name">Chicago, IL</span></h1>
+              <p class="hero-subtitle">Save up to 70% on top-rated spas, restaurants, weekend adventures, and everyday essentials.</p>
+              <div class="hero-cta-row">
+                <button type="button" class="btn-primary-lg" id="hero-explore-btn">Explore Top Deals</button>
+                <button type="button" class="hero-promo-btn" id="hero-apply-code-btn">
+                  Apply <strong>PULSE20</strong> (-20%)
+                </button>
+              </div>
+            </div>
+            <div class="hero-media">
+              <img
+                src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80"
+                alt="Luxury spa relaxation and wellness treatment"
+                width="1200"
+                height="620"
+                fetchpriority="high"
+                data-fallback-cat="Beauty & Spas"
+              >
+            </div>
+          </div>
+
+          <div class="hero-slide" data-slide="1" hidden>
+            <div class="hero-content">
+              <span class="hero-eyebrow">DATE NIGHT &amp; DINING</span>
+              <p class="hero-heading-alt">Chef-curated dinners &amp; rooftop tastings</p>
+              <p class="hero-subtitle">Two-course meals, craft cocktail flights, and Michelin-recommended spots at half price.</p>
+              <div class="hero-cta-row">
+                <button type="button" class="btn-primary-lg" data-filter-cat="Food & Drink">Browse Food &amp; Drink</button>
+              </div>
+            </div>
+            <div class="hero-media">
+              <img
+                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80"
+                alt="Warm restaurant dining table with gourmet food"
+                width="1200"
+                height="620"
+                loading="lazy"
+                data-fallback-cat="Food & Drink"
+              >
+            </div>
+          </div>
+
+          <div class="hero-slide" data-slide="2" hidden>
+            <div class="hero-content">
+              <span class="hero-eyebrow">WEEKEND GETAWAYS</span>
+              <p class="hero-heading-alt">Boutique hotels &amp; resort escapes</p>
+              <p class="hero-subtitle">Book flexible stays with free cancellation, resort credits, and breakfast included.</p>
+              <div class="hero-cta-row">
+                <button type="button" class="btn-primary-lg" data-filter-cat="Getaways">Explore Getaways</button>
+              </div>
+            </div>
+            <div class="hero-media">
+              <img
+                src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+                alt="Boutique resort pool at sunset"
+                width="1200"
+                height="620"
+                loading="lazy"
+                data-fallback-cat="Getaways"
+              >
+            </div>
+          </div>
+
+          <div class="hero-controls">
+            <button type="button" class="hero-arrow" id="hero-prev" aria-label="Previous slide">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <div class="hero-dots" role="tablist" aria-label="Hero slides">
+              <button type="button" class="hero-dot is-active" data-slide-target="0" aria-label="Slide 1"></button>
+              <button type="button" class="hero-dot" data-slide-target="1" aria-label="Slide 2"></button>
+              <button type="button" class="hero-dot" data-slide-target="2" aria-label="Slide 3"></button>
+            </div>
+            <button type="button" class="hero-arrow" id="hero-next" aria-label="Next slide">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter & Sort Toolbar -->
+      <section class="filter-toolbar-wrap" aria-label="Filter and sort deals">
+        <div class="container filter-toolbar">
+          <div class="filter-chips" id="filter-chips">
+            <button type="button" class="filter-chip is-active" data-chip="all">All Deals</button>
+            <button type="button" class="filter-chip" data-chip="under25">Under $25</button>
+            <button type="button" class="filter-chip" data-chip="under50">Under $50</button>
+            <button type="button" class="filter-chip" data-chip="topRated">4.7&#9733; &amp; Up</button>
+            <button type="button" class="filter-chip" data-chip="flash">Flash Deals</button>
+            <button type="button" class="filter-chip" data-chip="nearby">Within 3 mi</button>
+            <button type="button" class="filter-chip" data-chip="saved">Saved Only</button>
+          </div>
+
+          <div class="sort-controls">
+            <span class="results-count" id="results-count">20 deals</span>
+            <label for="sort-select" class="visually-hidden">Sort deals by</label>
+            <select id="sort-select" class="sort-select">
+              <option value="featured">Sort: Featured</option>
+              <option value="popular">Most Popular</option>
+              <option value="discount">Highest % Off</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filtered Results Section -->
+      <section class="deals-section" id="filtered-section" hidden>
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 id="filtered-heading">Filtered Deals</h2>
+              <p class="section-sub" id="filtered-subheading">Showing matching local offers</p>
+            </div>
+            <button type="button" class="btn-outline-sm" id="reset-filters-btn">Reset All Filters</button>
+          </div>
+          <div class="deals-grid" id="filtered-grid"></div>
+          <div class="empty-state" id="empty-state" hidden>
+            <h3>No matching deals found</h3>
+            <p>Try clearing your search query or switching to a broader price filter.</p>
+            <button type="button" class="btn-primary" id="empty-reset-btn">Show All Deals</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Homepage Modules -->
+      <div id="homepage-modules">
+        <section class="deals-section flash-section">
+          <div class="container">
+            <div class="section-header">
+              <div class="section-title-with-timer">
+                <h2>Flash Deals</h2>
+                <div class="countdown-badge" aria-label="Flash deals time remaining">
+                  <span>Ends in</span>
+                  <strong id="flash-countdown">05:42:18</strong>
+                </div>
+              </div>
+              <button type="button" class="section-see-all" data-chip-jump="flash">See all flash deals &rarr;</button>
+            </div>
+            <div class="deals-grid" id="flash-deals-grid"></div>
+          </div>
+        </section>
+
+        <section class="deals-section">
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <h2>Trending in <span id="trending-city-name">Chicago, IL</span></h2>
+                <p class="section-sub">Most-bought vouchers and highest-rated local spots this week</p>
+              </div>
+              <button type="button" class="section-see-all" data-sort-jump="popular">View most popular &rarr;</button>
+            </div>
+            <div class="deals-grid" id="trending-deals-grid"></div>
+          </div>
+        </section>
+
+        <section class="collections-section" aria-label="Curated collections">
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <h2>Curated Collections</h2>
+                <p class="section-sub">Hand-picked themes for every mood and weekend plan</p>
+              </div>
+            </div>
+            <div class="collections-grid">
+              <button type="button" class="collection-card" data-collection="date-night">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=700&q=80" alt="Candlelit dinner setting" width="700" height="440" loading="lazy" data-fallback-cat="Food & Drink">
+                <div class="collection-overlay">
+                  <span class="collection-tag">CURATED FOR TWO</span>
+                  <h3>Date Night Ideas</h3>
+                  <p>Rooftop dining, wine tastings &amp; couples massages</p>
+                </div>
+              </button>
+
+              <button type="button" class="collection-card" data-collection="self-care">
+                <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=700&q=80" alt="Relaxing hot stone spa treatment" width="700" height="440" loading="lazy" data-fallback-cat="Beauty & Spas">
+                <div class="collection-overlay">
+                  <span class="collection-tag">WELLNESS EDIT</span>
+                  <h3>Spas Under $60</h3>
+                  <p>Deep tissue massages, facials &amp; hydrotherapy</p>
+                </div>
+              </button>
+
+              <button type="button" class="collection-card" data-collection="family-fun">
+                <img src="https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=700&q=80" alt="Family entertainment and arcade bowling" width="700" height="440" loading="lazy" data-fallback-cat="Things to Do">
+                <div class="collection-overlay">
+                  <span class="collection-tag">WEEKEND PLANS</span>
+                  <h3>Family Fun &amp; Attractions</h3>
+                  <p>Aquariums, trampoline parks, bowling &amp; escape rooms</p>
+                </div>
+              </button>
+
+              <button type="button" class="collection-card" data-collection="escapes">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80" alt="Scenic coastal beach getaway" width="700" height="440" loading="lazy" data-fallback-cat="Getaways">
+                <div class="collection-overlay">
+                  <span class="collection-tag">TRAVEL STEALS</span>
+                  <h3>Weekend Escapes</h3>
+                  <p>Cabins, boutique hotels &amp; beachfront resorts</p>
+                </div>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="deals-section" id="all-deals-section">
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <h2>More Deals to Love</h2>
+                <p class="section-sub">Explore top-rated experiences, fitness passes, auto care, and goods</p>
+              </div>
+            </div>
+            <div class="deals-grid" id="all-deals-grid"></div>
+            <div class="load-more-wrap" id="load-more-wrap">
+              <button type="button" class="btn-outline" id="load-more-btn">Show More Deals</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- DealPulse Value Pillars -->
+      <section class="trust-section" aria-label="Why shop with DealPulse">
+        <div class="container trust-grid">
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Best Price Promise</h3>
+            <p>Verified local discounts up to 70% off everyday merchant rates.</p>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+            <h3>Instant Digital Vouchers</h3>
+            <p>Redeem right from your phone with zero printing needed.</p>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            </div>
+            <h3>Easy 3-Day Returns</h3>
+            <p>Change of plans? Refund unredeemed local vouchers hassle-free.</p>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <h3>Verified Reviews</h3>
+            <p>Ratings solely from real customers who redeemed the voucher.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" id="faq-section">
+        <div class="container faq-container">
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <details name="faq" open>
+              <summary>How do DealPulse vouchers work?</summary>
+              <div class="faq-body">
+                <p>Pick a deal option, complete checkout, and your unique voucher code appears instantly in <strong>My Vouchers</strong>. Present the voucher code on your phone at the merchant or book online using the redemption instructions.</p>
+              </div>
+            </details>
+            <details name="faq">
+              <summary>Can I apply promo codes like PULSE20?</summary>
+              <div class="faq-body">
+                <p>Yes! Open your Shopping Cart and enter <code>PULSE20</code> for an extra 20% off eligible local deals, or <code>SAVE10</code> for $10 off orders over $50.</p>
+              </div>
+            </details>
+            <details name="faq">
+              <summary>What if I don’t use my voucher before it expires?</summary>
+              <div class="faq-body">
+                <p>Unredeemed vouchers are eligible for a full refund within 3 days of purchase, and the amount paid never loses its face value toward the merchant’s regular price.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Full-Page Deal Detail View -->
+    <section id="deal-detail-page" class="deal-detail-page" hidden aria-label="Deal details"></section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-newsletter">
+        <div>
+          <h3>Get the best deals in your inbox</h3>
+          <p>Sign up for curated local drops, flash markdowns, and subscriber-only promo codes.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form">
+          <label for="newsletter-email" class="visually-hidden">Email address</label>
+          <input type="email" id="newsletter-email" placeholder="Enter your email address" autocomplete="email" required>
+          <button type="submit" class="btn-primary">Subscribe</button>
+        </form>
+      </div>
+
+      <div class="footer-links-grid">
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#main-content">About DealPulse</a></li>
+            <li><a href="#main-content">Careers</a></li>
+            <li><a href="#main-content">Press &amp; Blog</a></li>
+            <li><a href="#faq-section">Customer Guarantees</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Work With Us</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" command="show-modal" commandfor="merchant-dialog">Join DealPulse Merchant</button></li>
+            <li><a href="#main-content">Affiliate Program</a></li>
+            <li><a href="#main-content">Merchant Guidelines</a></li>
+            <li><a href="#main-content">Advertising</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Popular Categories</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" data-footer-cat="Things to Do">Things to Do</button></li>
+            <li><button type="button" class="footer-link-btn" data-footer-cat="Beauty & Spas">Beauty &amp; Spas</button></li>
+            <li><button type="button" class="footer-link-btn" data-footer-cat="Food & Drink">Food &amp; Drink</button></li>
+            <li><button type="button" class="footer-link-btn" data-footer-cat="Getaways">Getaways</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Account &amp; Support</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" id="footer-vouchers-btn">My Vouchers</button></li>
+            <li><button type="button" class="footer-link-btn" id="footer-saved-btn">Saved Deals</button></li>
+            <li><a href="#faq-section">Help Center &amp; FAQs</a></li>
+            <li><a href="#main-content">Privacy &amp; Terms</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-brand-note">
+          <span class="brand-wordmark footer-wordmark">deal<span class="brand-wordmark-accent">pulse</span></span>
+          <span>&copy; 2026 DealPulse Marketplace. All rights reserved.</span>
+        </div>
+        <p class="footer-disclaimer">Verified local offers, instant mobile vouchers &amp; 3-day guarantee.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart & Checkout Drawer (<dialog>) -->
+  <dialog id="cart-drawer" class="drawer-dialog" closedby="any" aria-labelledby="cart-drawer-title">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h1 id="cart-drawer-title">Your Cart</h1>
+        <button type="button" class="icon-close-btn" command="close" commandfor="cart-drawer" id="cart-close-btn" aria-label="Close cart" autofocus>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="drawer-content" id="cart-drawer-content"></div>
+    </div>
+  </dialog>
+
+  <!-- Sign In / Create Account Modal -->
+  <dialog id="auth-dialog" class="modal-dialog auth-modal" closedby="any" aria-labelledby="auth-dialog-title">
+    <div class="modal-shell auth-shell">
+      <button type="button" class="modal-close-btn" command="close" commandfor="auth-dialog" aria-label="Close sign in dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <h1 id="auth-dialog-title">Welcome to DealPulse</h1>
+      <p class="modal-lead">Sign in to sync saved deals, apply member promo codes, and access your vouchers.</p>
+      <form id="auth-form" class="stacked-form">
+        <div class="form-field">
+          <label for="auth-name">Full Name</label>
+          <input type="text" id="auth-name" autocomplete="name" placeholder="Enter your full name" required autofocus>
+        </div>
+        <div class="form-field">
+          <label for="auth-email">Email Address</label>
+          <input type="email" id="auth-email" autocomplete="email" placeholder="you@domain.com" required>
+        </div>
+        <div class="form-field">
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" autocomplete="current-password" minlength="6" placeholder="Minimum 6 characters" required>
+        </div>
+        <button type="submit" class="btn-primary-lg full-width">Continue to DealPulse</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- My Vouchers Modal -->
+  <dialog id="vouchers-dialog" class="modal-dialog vouchers-modal" closedby="any" aria-labelledby="vouchers-dialog-title">
+    <div class="modal-shell">
+      <div class="modal-header-row">
+        <h1 id="vouchers-dialog-title">My Vouchers</h1>
+        <button type="button" class="icon-close-btn" command="close" commandfor="vouchers-dialog" aria-label="Close my vouchers">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="vouchers-list" class="vouchers-list"></div>
+    </div>
+  </dialog>
+
+  <!-- Sell on DealPulse (Merchant) Modal -->
+  <dialog id="merchant-dialog" class="modal-dialog auth-modal" closedby="any" aria-labelledby="merchant-dialog-title">
+    <div class="modal-shell auth-shell">
+      <button type="button" class="modal-close-btn" command="close" commandfor="merchant-dialog" aria-label="Close merchant dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <h1 id="merchant-dialog-title">Grow Your Business on DealPulse</h1>
+      <p class="modal-lead">Reach local customers actively looking for experiences, dining, and wellness services.</p>
+      <form id="merchant-form" class="stacked-form">
+        <div class="form-field">
+          <label for="biz-name">Business Name</label>
+          <input type="text" id="biz-name" required autofocus placeholder="Enter your business name">
+        </div>
+        <div class="form-field">
+          <label for="biz-category">Category</label>
+          <select id="biz-category">
+            <option>Food &amp; Drink</option>
+            <option>Beauty &amp; Spas</option>
+            <option>Things to Do</option>
+            <option>Health &amp; Fitness</option>
+            <option>Auto &amp; Home</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="biz-email">Business Email</label>
+          <input type="email" id="biz-email" required placeholder="partner@yourbusiness.com">
+        </div>
+        <button type="submit" class="btn-primary-lg full-width">Request Merchant Kit</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Top Toast Container -->
+  <div class="toast-stack" id="toast-stack" aria-hidden="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
