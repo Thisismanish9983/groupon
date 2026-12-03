@@ -647,7 +647,211 @@ window.DEALPULSE_DATA = {
         { label: '1-Hour Session for One', sublabel: 'Includes coach instruction', originalPrice: 38, salePrice: 19 },
         { label: '2-Hour Session for Two', sublabel: 'Includes 2 craft sodas or ciders', originalPrice: 92, salePrice: 44 }
       ]
-    }
+    },
+    ...(() => {
+      const catImages = {
+        'Goods': 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=800&q=80',
+        'Food & Drink': 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80',
+        'Beauty & Spas': 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80',
+        'Things to Do': 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80',
+        'Auto & Home': 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80',
+        'Health & Fitness': 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80',
+        'Getaways': 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80',
+        'Gifts': 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=800&q=80'
+      };
+
+      // 105 USA Marketplace Coupons (Amazon, Walmart, Target, Best Buy, Costco, eBay, etc.)
+      const usaCoupons = [
+        // Amazon (16 coupons)
+        ['Amazon', 'Goods', 'Amazon Electronics & Smart Tech Coupon: $50 Credit Toward Echo, Fire TV & Accessories', 50, 34, 'Coupon Code'],
+        ['Amazon', 'Goods', 'Amazon Prime Home & Kitchen Essentials Voucher: Save 40% on Cookware & Storage', 60, 36, 'Prime Deal'],
+        ['Amazon', 'Gifts', 'Amazon Digital E-Gift Card Bonus Bundle: $100 Value + $15 Bonus Credit', 115, 92, 'Gift Ready'],
+        ['Amazon', 'Goods', 'Amazon Kindle Unlimited & E-Books 6-Month Subscription Coupon', 72, 35, 'Bestseller'],
+        ['Amazon', 'Beauty & Spas', 'Amazon Luxury Beauty & Skincare Box Coupon: Serums, Cleansers & SPF Picks', 80, 42, 'Top Rated'],
+        ['Amazon', 'Auto & Home', 'Amazon Basics Smart Home Plugs, LED Bulbs & Security Cam Starter Coupon', 75, 44, 'Verified'],
+        ['Amazon', 'Health & Fitness', 'Amazon Sports Nutrition, Whey Protein & Supplements Savings Voucher', 55, 32, 'Popular'],
+        ['Amazon', 'Food & Drink', 'Amazon Fresh & Whole Foods Grocery Delivery $40 Off $80 Order Coupon', 80, 40, 'Grocery'],
+        ['Amazon', 'Goods', 'Amazon Fashion Essentials: Denim, Sneakers & Outerwear Storewide Coupon', 70, 39, 'Trending'],
+        ['Amazon', 'Goods', 'Amazon Audible Premium Plus 4-Month Audiobook Membership Coupon', 60, 24, 'Under $25'],
+        ['Amazon', 'Things to Do', 'Amazon Prime Video Cinema Night & New Release Rentals 5-Movie Pass', 30, 16, 'Under $25'],
+        ['Amazon', 'Auto & Home', 'Amazon Garage & Car Care Detailing Kit Voucher (Microfiber, Wax & Vac)', 65, 35, 'Verified'],
+        ['Amazon', 'Goods', 'Amazon Pet Supplies & Treats Monthly Box Coupon (Dogs & Cats)', 45, 25, 'Under $25'],
+        ['Amazon', 'Goods', 'Amazon Office & Ergonomic Desk Setup Savings Pass (Stands, Hubs & Keyboards)', 90, 52, 'Work Setup'],
+        ['Amazon', 'Gifts', 'Amazon Baby Registry & Newborn Essentials $50 Welcome Credit Coupon', 50, 29, 'Gift Ready'],
+        ['Amazon', 'Health & Fitness', 'Amazon Home Gym Dumbbells, Resistance Bands & Yoga Mat Bundle Coupon', 85, 48, 'Fitness'],
+
+        // Walmart (9 coupons)
+        ['Walmart', 'Goods', 'Walmart+ Annual Membership + Express Delivery & Fuel Savings Coupon', 98, 49, 'Flash Deal'],
+        ['Walmart', 'Food & Drink', 'Walmart Grocery Pickup & Delivery: $35 Off Your Next $75 Order Coupon', 75, 40, 'Grocery'],
+        ['Walmart', 'Goods', 'Walmart 4K Smart TV, Soundbar & Streaming Stick Electronics Coupon', 120, 74, 'Electronics'],
+        ['Walmart', 'Auto & Home', 'Walmart Auto Care Center Oil Change, Wipers & Tire Balance Voucher', 70, 38, 'Auto Care'],
+        ['Walmart', 'Beauty & Spas', 'Walmart Clean Beauty, Haircare & Fragrance Favorites Gift Set Coupon', 50, 26, 'Beauty'],
+        ['Walmart', 'Goods', 'Walmart Patio, Grill & Outdoor Backyard Furniture Savings Pass', 150, 89, 'Outdoor'],
+        ['Walmart', 'Gifts', 'Walmart Toyland & Family Board Game Night $40 Voucher', 40, 22, 'Under $25'],
+        ['Walmart', 'Health & Fitness', 'Walmart Wellness & Vitamin Essentials $30 Store Credit Coupon', 30, 17, 'Under $25'],
+        ['Walmart', 'Auto & Home', 'Walmart Mainstays Bedding, Bath Towels & Storage Organization Coupon', 60, 33, 'Home'],
+
+        // Target (9 coupons)
+        ['Target', 'Goods', 'Target Circle Week Home Decor, Threshold Rugs & Lamp Savings Voucher', 80, 46, 'Trending'],
+        ['Target', 'Beauty & Spas', 'Target Ulta Beauty Counter Skincare & Makeup $50 Shopping Pass', 50, 32, 'Beauty'],
+        ['Target', 'Food & Drink', 'Target Good & Gather Organic Pantry & Coffee Roasts $35 Voucher', 35, 21, 'Under $25'],
+        ['Target', 'Goods', 'Target Apparel & Athleisure Storewide Coupon (All in Motion & Goodfellow)', 65, 38, 'Fashion'],
+        ['Target', 'Gifts', 'Target Instant Digital E-Gift Card + $10 Bonus Reward Coupon', 60, 44, 'Gift Ready'],
+        ['Target', 'Auto & Home', 'Target Kitchen Appliances: Air Fryer, Blender & Espresso Savings Pass', 110, 68, 'Kitchen'],
+        ['Target', 'Health & Fitness', 'Target Hydration Tumblers, Yoga Gear & Wellness Tracker Coupon', 55, 31, 'Wellness'],
+        ['Target', 'Things to Do', 'Target Family Movie Night, Popcorn & Board Games Bundle Coupon', 45, 24, 'Under $25'],
+        ['Target', 'Goods', 'Target Tech & Apple Accessories 30% Off Store Coupon', 70, 49, 'Tech'],
+
+        // Best Buy (8 coupons)
+        ['Best Buy', 'Goods', 'Best Buy Laptops, Tablets & Work-From-Home Monitors $100 Savings Pass', 250, 159, 'Flash Deal'],
+        ['Best Buy', 'Goods', 'Best Buy Wireless Earbuds, Bluetooth Speakers & Audio Coupon', 95, 54, 'Audio'],
+        ['Best Buy', 'Things to Do', 'Best Buy PS5, Xbox & Nintendo Switch Video Games & Controller Coupon', 70, 44, 'Gaming'],
+        ['Best Buy', 'Auto & Home', 'Best Buy Smart Thermostat, Ring Doorbell & Mesh Wi-Fi Coupon', 140, 89, 'Smart Home'],
+        ['Best Buy', 'Goods', 'Best Buy Small Kitchen Appliances: Ninja, Keurig & Breville Voucher', 120, 72, 'Kitchen'],
+        ['Best Buy', 'Gifts', 'Best Buy Digital Tech Lover E-Gift Credit ($50 Value)', 50, 37, 'Gift Ready'],
+        ['Best Buy', 'Auto & Home', 'Best Buy Geek Squad PC Tune-Up, Backup & Antivirus Setup Coupon', 99, 49, 'Service'],
+        ['Best Buy', 'Goods', 'Best Buy DSLR Camera Lenses, Tripods & Creator Ring Light Coupon', 110, 64, 'Creator'],
+
+        // Costco (6 coupons)
+        ['Costco', 'Goods', 'Costco Gold Star Membership + $40 Digital Shop Card Welcome Coupon', 105, 65, 'Bestseller'],
+        ['Costco', 'Food & Drink', 'Costco Kirkland Signature Gourmet Pantry & Coffee Bulk Box Coupon', 80, 48, 'Bulk Save'],
+        ['Costco', 'Getaways', 'Costco Travel Resort & Cruise Credit: $150 Toward Next Vacation Package', 150, 89, 'Travel'],
+        ['Costco', 'Auto & Home', 'Costco Tire Center Michelin & Bridgestone Installation Savings Coupon', 140, 79, 'Auto'],
+        ['Costco', 'Health & Fitness', 'Costco Optical Prescription Frames & Contact Lens $75 Credit', 75, 42, 'Optical'],
+        ['Costco', 'Goods', 'Costco Executive Member Home Appliances & Mattress Savings Voucher', 200, 119, 'Home'],
+
+        // eBay (6 coupons)
+        ['eBay', 'Goods', 'eBay Certified Refurbished Tech, Phones & Headphones $60 Voucher', 120, 69, 'Refurbished'],
+        ['eBay', 'Goods', 'eBay Sneakers & Streetwear Authenticity-Guaranteed $50 Off Coupon', 100, 58, 'Verified'],
+        ['eBay', 'Auto & Home', 'eBay Motors OEM Auto Parts, Brakes & Accessories Savings Pass', 85, 49, 'Auto Parts'],
+        ['eBay', 'Gifts', 'eBay Vintage Collectibles, Trading Cards & Watches $40 Credit', 40, 24, 'Under $25'],
+        ['eBay', 'Auto & Home', 'eBay Refurbished Dyson Vacuums & Power Tools Storewide Coupon', 130, 78, 'Home'],
+        ['eBay', 'Goods', 'eBay Designer Handbags & Pre-Loved Luxury Accessories Coupon', 160, 99, 'Luxury'],
+
+        // Home Improvement & Furniture: Home Depot, Lowe's, Wayfair, IKEA (10 coupons)
+        ['The Home Depot', 'Auto & Home', 'The Home Depot Milwaukee & Ryobi Cordless Power Tools $75 Coupon', 150, 94, 'Tools'],
+        ['The Home Depot', 'Auto & Home', 'The Home Depot Garden Center Plants, Soil & Outdoor Lighting Voucher', 60, 34, 'Garden'],
+        ['The Home Depot', 'Auto & Home', 'The Home Depot Interior Paint, Primer & Supplies $45 Savings Pass', 75, 42, 'DIY'],
+        ['Lowes', 'Auto & Home', 'Lowe\'s Kitchen Faucets, Vanity & Bathroom Upgrade $80 Coupon', 160, 96, 'Home'],
+        ['Lowes', 'Auto & Home', 'Lowe\'s Kobalt Tool Chest & Garage Storage Organization Voucher', 110, 64, 'Garage'],
+        ['Lowes', 'Auto & Home', 'Lowe\'s Seasonal Patio Fire Pit & Grill Accessories Savings Coupon', 90, 52, 'Patio'],
+        ['Wayfair', 'Auto & Home', 'Wayfair Living Room Accent Chairs, Rugs & Lighting $100 Voucher', 200, 118, 'Trending'],
+        ['Wayfair', 'Auto & Home', 'Wayfair Memory Foam Mattress & Bedding Refresh Coupon', 180, 105, 'Bedroom'],
+        ['IKEA', 'Auto & Home', 'IKEA Modular Shelving, Desk & Scandinavian Home Decor $50 Credit', 50, 33, 'Home'],
+        ['Williams Sonoma', 'Food & Drink', 'Williams Sonoma Cookware, Bakeware & Artisanal Pantry $60 Coupon', 100, 62, 'Culinary'],
+
+        // Beauty & Fashion: Sephora, Ulta, Bath & Body Works, Nike, Adidas, Macy's, Nordstrom, Kohl's, Gap, Old Navy (15 coupons)
+        ['Sephora', 'Beauty & Spas', 'Sephora Rouge Beauty Favorites: Skincare, Serum & Lip Kit Voucher', 65, 39, 'Bestseller'],
+        ['Sephora', 'Gifts', 'Sephora Luxury Fragrance Discovery Sampler + Full-Size Bottle Coupon', 85, 54, 'Gift Ready'],
+        ['Ulta Beauty', 'Beauty & Spas', 'Ulta Beauty Salon Blowout, Haircare & Prestige Makeup $50 Credit', 50, 31, 'Popular'],
+        ['Ulta Beauty', 'Beauty & Spas', 'Ulta Beauty Korean Skincare & Hyaluronic Hydration Bundle Coupon', 60, 35, 'Skincare'],
+        ['Bath & Body Works', 'Beauty & Spas', 'Bath & Body Works 3-Wick Candles, Body Mist & Lotion 4-Pack Coupon', 68, 34, '50% Off'],
+        ['Nike', 'Health & Fitness', 'Nike Running Shoes, Dri-FIT Training Gear & Accessories $50 Voucher', 100, 64, 'Trending'],
+        ['Nike', 'Goods', 'Nike Sportswear Hoodies, Joggers & Everyday Sneakers Savings Pass', 120, 76, 'Apparel'],
+        ['Adidas', 'Health & Fitness', 'Adidas Ultraboost Sneakers & Gym Apparel 40% Off Online Coupon', 110, 66, 'Athletic'],
+        ['Adidas', 'Goods', 'Adidas Originals Track Jackets, Backpacks & Slides Bundle Coupon', 80, 44, 'Streetwear'],
+        ['Macys', 'Goods', 'Macy\'s Designer Handbags, Watches & Bedding Storewide $60 Coupon', 120, 69, 'Department'],
+        ['Macys', 'Beauty & Spas', 'Macy\'s Estee Lauder, Clinique & Lancome Beauty Gift Set Coupon', 90, 52, 'Beauty'],
+        ['Nordstrom', 'Goods', 'Nordstrom Wardrobe Essentials, Cashmere & Footwear $75 Credit', 130, 82, 'Premium'],
+        ['Kohls', 'Goods', 'Kohl\'s Family Apparel, Home Towels & Ninja Kitchen $50 Savings Pass', 85, 46, 'Value'],
+        ['Gap', 'Goods', 'Gap 100% Organic Cotton Denim, Tees & Sweaters 45% Off Coupon', 75, 41, 'Apparel'],
+        ['Old Navy', 'Goods', 'Old Navy Family Activewear & Everyday Basics $35 Voucher', 35, 19, 'Under $25'],
+
+        // Food & Grocery Delivery: Starbucks, DoorDash, Uber Eats, Grubhub, Instacart, Chipotle, Panera (10 coupons)
+        ['Starbucks', 'Food & Drink', 'Starbucks Morning Espresso, Cold Brew & Bakery $25 Digital Card', 25, 18, 'Under $25'],
+        ['DoorDash', 'Food & Drink', 'DoorDash DashPass 3-Month Membership + $25 Restaurant Delivery Credit', 55, 29, 'Popular'],
+        ['DoorDash', 'Food & Drink', 'DoorDash Late-Night Cravings & Local Bistro $30 Delivery Voucher', 30, 19, 'Under $25'],
+        ['Uber Eats', 'Food & Drink', 'Uber Eats Uber One Pass + $35 Food & Grocery Delivery Coupon', 65, 36, 'Delivery'],
+        ['Grubhub', 'Food & Drink', 'Grubhub+ Free Delivery Pass & $25 Local Takeout Credit', 40, 22, 'Under $25'],
+        ['Instacart', 'Food & Drink', 'Instacart+ Same-Day Grocery Delivery from Costco, Sprouts & Aldi ($40 Credit)', 60, 34, 'Grocery'],
+        ['Chipotle', 'Food & Drink', 'Chipotle Two Entree Bowls, Chips & Guac Digital Meal Voucher', 34, 21, 'Under $25'],
+        ['Panera Bread', 'Food & Drink', 'Panera Bread Unlimited Sip Club 3 Months + Bakery & Soup Credit', 52, 27, 'Cafe'],
+        ['Whole Foods Market', 'Food & Drink', 'Whole Foods Organic Produce, Hot Bar & Artisanal Cheese $40 Credit', 40, 26, 'Organic'],
+        ['HelloFresh', 'Food & Drink', 'HelloFresh 6 Chef-Prepared Meal Kit Servings with Free Shipping Coupon', 78, 32, 'Meal Kit'],
+
+        // Travel & Experiences: Expedia, Hotels.com, Booking.com, Airbnb, AMC Theatres, Ticketmaster (8 coupons)
+        ['Expedia', 'Getaways', 'Expedia Hotel + Flight Bundle $125 Instant Savings Travel Coupon', 250, 145, 'Travel'],
+        ['Hotels.com', 'Getaways', 'Hotels.com Boutique City Stay & Weekend Resort $100 Booking Credit', 180, 108, 'Getaway'],
+        ['Booking.com', 'Getaways', 'Booking.com Genius Partner Resorts & Bed-and-Breakfast $90 Coupon', 160, 96, 'Flexible'],
+        ['Airbnb', 'Getaways', 'Airbnb Cabin, Beach House & Unique Stays $100 Experience Credit', 150, 99, 'Trending'],
+        ['AMC Theatres', 'Things to Do', 'AMC Theatres 2 Black Movie Tickets + Large Popcorn & Drinks Combo', 48, 26, 'Date Night'],
+        ['Ticketmaster', 'Things to Do', 'Ticketmaster Live Concerts, Comedy & Sports Events $50 Ticket Credit', 75, 49, 'Live Events'],
+        ['Regal Cinemas', 'Things to Do', 'Regal Cinemas 2 Premiere Movie Passes + $15 Concessions Voucher', 44, 23, 'Under $25'],
+        ['Topgolf', 'Things to Do', 'Topgolf 2-Hour Climate-Controlled Bay Gameplay & Appetizers Pass', 95, 54, 'Group Fun'],
+
+        // Pet, Pharmacy, Fitness, Tech & Gaming: Chewy, Petco, CVS, Walgreens, GameStop, REI, Dick's, Apple, Samsung, Dell, AutoZone, O'Reilly (12 coupons)
+        ['Chewy', 'Goods', 'Chewy Autoship Pet Food, Toys & Vet Pharmacy $40 Savings Coupon', 65, 36, 'Pet Care'],
+        ['Petco', 'Auto & Home', 'Petco Full-Service Dog Grooming Bath, Brush & Nail Trim Voucher', 70, 39, 'Grooming'],
+        ['CVS Pharmacy', 'Health & Fitness', 'CVS CarePass Wellness, Skincare & OTC Health $30 Store Coupon', 30, 17, 'Under $25'],
+        ['Walgreens', 'Beauty & Spas', 'Walgreens Photo Prints, Canvas & Beauty Essentials $35 Coupon', 35, 19, 'Under $25'],
+        ['GameStop', 'Things to Do', 'GameStop Pro Membership + $30 Pre-Owned Games & Collectibles Credit', 55, 29, 'Gaming'],
+        ['REI', 'Health & Fitness', 'REI Co-op Camping Tents, Hiking Boots & Trail Gear $60 Coupon', 120, 74, 'Outdoors'],
+        ['Dicks Sporting Goods', 'Health & Fitness', 'Dick\'s Sporting Goods Golf, Fitness & Team Sports $50 Voucher', 90, 54, 'Sports'],
+        ['Apple Store', 'Gifts', 'Apple App Store, iCloud+ & Apple Music $50 Digital Credit Bundle', 50, 39, 'Digital'],
+        ['Samsung', 'Goods', 'Samsung Galaxy Buds, Watch Bands & Fast Chargers $60 Coupon', 110, 65, 'Electronics'],
+        ['Dell', 'Goods', 'Dell UltraSharp Monitors, XPS Laptops & Docks $120 Savings Pass', 280, 169, 'Work Tech'],
+        ['AutoZone', 'Auto & Home', 'AutoZone Duralast Batteries, Brake Pads & Floor Mats $45 Coupon', 80, 46, 'Auto Parts'],
+        ['OReilly Auto Parts', 'Auto & Home', 'O\'Reilly Auto Parts Synthetic Oil, Filters & Car Battery $40 Coupon', 70, 39, 'Auto Care']
+      ];
+
+      return usaCoupons.map(([merchant, category, title, orig, sale, badge], i) => {
+        const idNum = 201 + i;
+        const slug = merchant.toLowerCase().replace(/[^a-z0-9]+/g, '');
+        const bought = 1200 + ((i * 317) % 14000);
+        const reviews = 220 + ((i * 89) % 2400);
+        const rating = Number((4.6 + ((i % 4) * 0.1)).toFixed(1));
+        const collection =
+          category === 'Getaways'
+            ? 'escapes'
+            : category === 'Beauty & Spas'
+            ? 'self-care'
+            : category === 'Things to Do'
+            ? 'family-fun'
+            : category === 'Food & Drink'
+            ? 'date-night'
+            : '';
+
+        return {
+          id: `dp-${idNum}`,
+          title,
+          merchant,
+          neighborhood: 'Online USA',
+          distanceMiles: 0.5,
+          category,
+          collection,
+          badge,
+          badgeType: badge === 'Flash Deal' ? 'flash' : sale <= 25 || badge === 'Gift Ready' ? 'green' : 'plum',
+          isFlash: badge === 'Flash Deal',
+          isTrending: i < 8,
+          rating: Math.min(4.9, rating),
+          reviewCount: reviews,
+          boughtCount: bought,
+          boughtLabel: `${Math.floor(bought / 100) * 100}+ bought`,
+          promoEligible: true,
+          image: catImages[category] || catImages['Goods'],
+          highlights: [
+            `Verified ${merchant} USA digital coupon redeemable at ${slug}.com and eligible US locations`,
+            `Instant voucher code delivery inside My Vouchers right after checkout`,
+            `Stackable savings with DealPulse member promo codes on eligible orders`
+          ],
+          finePrint: `Valid across the United States at ${merchant}. Redeem online via voucher code at checkout or present digital barcode in-store where accepted. 3-day unredeemed refund guarantee.`,
+          options: [
+            {
+              label: `${merchant} Standard Savings Pass`,
+              sublabel: `Instant USA coupon code • $${orig} value`,
+              originalPrice: orig,
+              salePrice: sale
+            },
+            {
+              label: `${merchant} Double Value Bundle`,
+              sublabel: `2x stackable savings pass • $${orig * 2} value`,
+              originalPrice: orig * 2,
+              salePrice: Math.max(sale + 5, Math.round(sale * 1.85))
+            }
+          ]
+        };
+      });
+    })()
   ],
 
   getMerchantDetails(deal, city) {
@@ -686,6 +890,8 @@ window.DEALPULSE_DATA = {
       'Gifts': 'Instant digital voucher delivery'
     };
 
+    const isOnlineUsa = deal.neighborhood === 'Online USA';
+
     const reviewsByDeal = {
       'dp-101': [
         { author: 'Priya N.', date: '3 days ago', rating: 5, text: 'Booked the deep-tissue session and left feeling completely renewed. Warm eucalyptus towels and super attentive therapist.' },
@@ -701,25 +907,46 @@ window.DEALPULSE_DATA = {
       ]
     };
 
-    const fallbackReviews = [
-      {
-        author: 'Rachel M.',
-        date: '4 days ago',
-        rating: 5,
-        text: `Smooth redemption at ${deal.merchant}. Everything matched the voucher description and staff were welcoming.`
-      },
-      {
-        author: 'Daniel S.',
-        date: '2 weeks ago',
-        rating: 5,
-        text: `Great savings in ${deal.neighborhood}—paid half the standard price and would definitely book again.`
-      }
-    ];
+    const fallbackReviews = isOnlineUsa
+      ? [
+          {
+            author: 'Hannah W.',
+            date: '2 days ago',
+            rating: 5,
+            text: `Applied my ${deal.merchant} coupon code right at checkout and the discount worked immediately. Saved big on my order.`
+          },
+          {
+            author: 'Chris B.',
+            date: '6 days ago',
+            rating: 5,
+            text: `Instant voucher delivery for ${deal.merchant} USA—worked smoothly online with fast shipping.`
+          }
+        ]
+      : [
+          {
+            author: 'Rachel M.',
+            date: '4 days ago',
+            rating: 5,
+            text: `Smooth redemption at ${deal.merchant}. Everything matched the voucher description and staff were welcoming.`
+          },
+          {
+            author: 'Daniel S.',
+            date: '2 weeks ago',
+            rating: 5,
+            text: `Great savings in ${deal.neighborhood}—paid half the standard price and would definitely book again.`
+          }
+        ];
 
     return {
-      address: addressMap[deal.id] || `${deal.neighborhood}, ${cityLabel}`,
-      hours: hoursByCat[deal.category] || 'Daily: 9:00 AM – 8:00 PM',
-      overview: `Enjoy a curated ${deal.category.toLowerCase()} experience at ${deal.merchant} in ${deal.neighborhood}. Every voucher includes verified local pricing, instant mobile confirmation, and flexible 3-day cancellation protection.`,
+      address: isOnlineUsa
+        ? `${deal.merchant} USA — Online & Nationwide Participating Stores`
+        : addressMap[deal.id] || `${deal.neighborhood}, ${cityLabel}`,
+      hours: isOnlineUsa
+        ? '24/7 Instant Online Code Redemption'
+        : hoursByCat[deal.category] || 'Daily: 9:00 AM – 8:00 PM',
+      overview: isOnlineUsa
+        ? `Unlock verified savings at ${deal.merchant} across the United States. Receive your digital coupon immediately in My Vouchers and redeem online or at participating US locations with DealPulse's 3-day guarantee.`
+        : `Enjoy a curated ${deal.category.toLowerCase()} experience at ${deal.merchant} in ${deal.neighborhood}. Every voucher includes verified local pricing, instant mobile confirmation, and flexible 3-day cancellation protection.`,
       reviews: reviewsByDeal[deal.id] || fallbackReviews
     };
   },
