@@ -1364,6 +1364,70 @@ h1, h2, h3, h4, p {
   color: #FFFFFF;
 }
 
+/* USA Marketplaces Grid */
+.marketplaces-section {
+  padding-block: 18px 12px;
+}
+
+.marketplaces-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 12px;
+}
+
+.marketplace-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  text-align: start;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.marketplace-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--green-primary);
+}
+
+.marketplace-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 42px;
+  block-size: 42px;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  flex-shrink: 0;
+  letter-spacing: -0.03em;
+}
+
+.marketplace-info {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.marketplace-name {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.marketplace-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
 /* Curated Collections */
 .collections-section {
   padding-block: 16px 24px;

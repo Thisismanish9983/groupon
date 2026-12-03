@@ -14,6 +14,7 @@
     category: 'All',
     chip: 'all',
     collection: '',
+    marketplace: '',
     search: '',
     sort: 'featured',
     city: loadStorage(STORAGE_KEYS.city, 'Chicago, IL'),
@@ -306,6 +307,14 @@
       items = items.filter((d) => d.collection === state.collection);
     }
 
+    if (state.marketplace) {
+      if (state.marketplace === 'USA') {
+        items = items.filter((d) => d.neighborhood === 'Online USA');
+      } else {
+        items = items.filter((d) => d.merchant === state.marketplace);
+      }
+    }
+
     if (state.chip === 'under25') {
       items = items.filter((d) => getLeadOption(d).salePrice <= 25);
     } else if (state.chip === 'under50') {
@@ -358,11 +367,32 @@
     return items;
   }
 
+  function renderMarketplaces() {
+    const grid = document.getElementById('marketplaces-grid');
+    if (!grid || !DATA.marketplaces) return;
+
+    grid.innerHTML = DATA.marketplaces
+      .map((mp) => {
+        const count = DATA.deals.filter((d) => d.merchant === mp.name).length;
+        return `
+        <button type="button" class="marketplace-card" data-marketplace="${escapeHtml(mp.name)}">
+          <span class="marketplace-emblem" style="background:${escapeHtml(mp.color)}; color:${escapeHtml(mp.textColor)};" aria-hidden="true">${escapeHtml(mp.short)}</span>
+          <span class="marketplace-info">
+            <span class="marketplace-name">${escapeHtml(mp.name)}</span>
+            <span class="marketplace-meta">${count} coupon${count === 1 ? '' : 's'} &bull; ${escapeHtml(mp.tagline)}</span>
+          </span>
+        </button>
+      `;
+      })
+      .join('');
+  }
+
   function hasActiveFilterView() {
     return (
       state.category !== 'All' ||
       state.chip !== 'all' ||
       state.collection !== '' ||
+      state.marketplace !== '' ||
       state.search.trim() !== '' ||
       state.sort !== 'featured'
     );
@@ -391,6 +421,7 @@
       homepageModules.hidden = true;
 
       const labelParts = [];
+      if (state.marketplace) labelParts.push(state.marketplace === 'USA' ? 'All USA Marketplaces' : `${state.marketplace} Coupons`);
       if (state.search.trim()) labelParts.push(`"${state.search.trim()}"`);
       if (state.category !== 'All') labelParts.push(state.category);
       if (state.collection) labelParts.push(state.collection.replace('-', ' '));
@@ -417,21 +448,35 @@
 
     const flashDeals = DATA.deals.filter((d) => d.isFlash).slice(0, 4);
     const trendingDeals = DATA.deals.filter((d) => d.isTrending).slice(0, 4);
+    const featuredStores = ['Amazon', 'Walmart', 'Target', 'Best Buy', 'Costco', 'eBay', 'The Home Depot', 'Sephora'];
+    const marketplaceDeals = featuredStores
+      .map((store) => DATA.deals.find((d) => d.merchant === store))
+      .filter(Boolean);
     const moreDeals = DATA.deals.slice(0, state.visibleCount);
 
     const flashGrid = document.getElementById('flash-deals-grid');
     const trendingGrid = document.getElementById('trending-deals-grid');
+    const mpDealsGrid = document.getElementById('marketplace-deals-grid');
     const allGrid = document.getElementById('all-deals-grid');
 
     flashGrid.innerHTML = flashDeals.map(createDealCardMarkup).join('');
     trendingGrid.innerHTML = trendingDeals.map(createDealCardMarkup).join('');
+    if (mpDealsGrid) {
+      mpDealsGrid.innerHTML = marketplaceDeals.map(createDealCardMarkup).join('');
+      attachFallbackImages(mpDealsGrid);
+    }
     allGrid.innerHTML = moreDeals.map(createDealCardMarkup).join('');
 
     attachFallbackImages(flashGrid);
     attachFallbackImages(trendingGrid);
     attachFallbackImages(allGrid);
 
-    document.getElementById('load-more-wrap').hidden = state.visibleCount >= DATA.deals.length;
+    const loadMoreBtn = document.getElementById('load-more-btn');
+    const remaining = Math.max(0, DATA.deals.length - state.visibleCount);
+    document.getElementById('load-more-wrap').hidden = remaining === 0;
+    if (loadMoreBtn && remaining > 0) {
+      loadMoreBtn.textContent = `Show More Deals (${remaining} more)`;
+    }
   }
 
   // Full-Page Deal Detail Routing & Rendering
@@ -1002,6 +1047,7 @@
     state.category = 'All';
     state.chip = 'all';
     state.collection = '';
+    state.marketplace = '';
     state.search = '';
     state.sort = 'featured';
     document.getElementById('search-query').value = '';
@@ -1100,7 +1146,29 @@
       const colBtn = e.target.closest('[data-collection]');
       if (colBtn) {
         state.collection = colBtn.dataset.collection;
+        state.marketplace = '';
         state.category = 'All';
+        state.chip = 'all';
+        renderDealsView();
+        document.getElementById('filtered-section').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+
+      const mpBtn = e.target.closest('[data-marketplace], [data-marketplace-jump]');
+      if (mpBtn) {
+        state.marketplace = mpBtn.dataset.marketplace || mpBtn.dataset.marketplaceJump;
+        state.category = 'All';
+        state.collection = '';
+        state.chip = 'all';
+        renderDealsView();
+        document.getElementById('filtered-section').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+
+      if (e.target.closest('#see-all-usa-btn')) {
+        state.marketplace = 'USA';
+        state.category = 'All';
+        state.collection = '';
         state.chip = 'all';
         renderDealsView();
         document.getElementById('filtered-section').scrollIntoView({ behavior: 'smooth' });
@@ -1312,7 +1380,7 @@
     });
 
     document.getElementById('load-more-btn').addEventListener('click', () => {
-      state.visibleCount = DATA.deals.length;
+      state.visibleCount = Math.min(DATA.deals.length, state.visibleCount + 24);
       renderDealsView();
     });
     document.getElementById('reset-filters-btn').addEventListener('click', resetAllFilters);
@@ -1389,6 +1457,7 @@
     setupDialogEnhancements();
     renderCategories();
     renderCities();
+    renderMarketplaces();
     updateHeaderBadges();
     renderDealsView();
     attachFallbackImages(document);
